@@ -57,7 +57,7 @@ process EXEC {
     # The task exits 0 whatever the command did, so publishDir still copies the log
     # and any partial output. The workflow raises the failure afterwards.
     set +e
-    ( set -euo pipefail; bash ./command.sh ) 2>&1 | tee output/.command.log
+    bash -euo pipefail ./command.sh 2>&1 | tee output/.command.log
     rc=\${PIPESTATUS[0]}
     set -e
 
